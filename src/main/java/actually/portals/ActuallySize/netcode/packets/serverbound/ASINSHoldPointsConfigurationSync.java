@@ -8,6 +8,7 @@ import actually.portals.ActuallySize.pickup.ASIPickupSystemManager;
 import actually.portals.ActuallySize.pickup.holding.points.ASIPSHoldPointRegistry;
 import actually.portals.ActuallySize.pickup.holding.points.ASIPSRegisterableHoldPoint;
 import actually.portals.ActuallySize.pickup.mixininterfaces.HoldPointConfigurable;
+import gunging.ootilities.GungingOotilitiesMod.GungingOotilitiesMod;
 import gunging.ootilities.GungingOotilitiesMod.exploring.ExplorerManager;
 import gunging.ootilities.GungingOotilitiesMod.exploring.ItemExplorerStatement;
 import net.minecraft.network.FriendlyByteBuf;
@@ -100,7 +101,7 @@ public class ASINSHoldPointsConfigurationSync {
         for (Map.Entry<ASINAExplorerStatementBit, Integer> syn : this.getSynced().entrySet()) {
 
             // Find Explorer Statement
-            ItemExplorerStatement<?,?> statement = ExplorerManager.getByNetwork(syn.getKey().getNetworkIndex());
+            ItemExplorerStatement<?,?> statement = GungingOotilitiesMod.getInstance().getExplorer().getByNetwork(syn.getKey().getNetworkIndex());
             if (statement == null) { continue; }
             statement = statement.withOptions(syn.getKey().getOptions());
             if (statement == null) { continue; }

@@ -1,5 +1,6 @@
 package actually.portals.ActuallySize;
 
+import actually.portals.ActuallySize.controlling.commands.ASICommandRoot;
 import actually.portals.ActuallySize.controlling.execution.ASIClientsideRequests;
 import actually.portals.ActuallySize.netcode.ASINetworkManager;
 import actually.portals.ActuallySize.pickup.ASIPickupSystemManager;
@@ -93,7 +94,6 @@ public class ActuallySizeInteractions {
      * @since 1.0.0
      */
     ASIPickupSystemManager PICKUP_SYSTEM = null;
-
     /**
      * @return The Pickup System manager
      *
@@ -102,8 +102,6 @@ public class ActuallySizeInteractions {
      */
     @NotNull public ASIPickupSystemManager getPickupSystem() {
         if (PICKUP_SYSTEM!= null) { return PICKUP_SYSTEM; }
-
-        // Just create a new Renderer without level
         PICKUP_SYSTEM = new ASIPickupSystemManager();
         return PICKUP_SYSTEM;
     }
@@ -115,7 +113,6 @@ public class ActuallySizeInteractions {
      * @since 1.0.0
      */
     ASIPreferencesManager PREFS_MANAGER = null;
-
     /**
      * @return The Pickup System manager
      *
@@ -124,8 +121,6 @@ public class ActuallySizeInteractions {
      */
     @NotNull public ASIPreferencesManager getPreferencesSystem() {
         if (PREFS_MANAGER != null) { return PREFS_MANAGER; }
-
-        // Just create a new Renderer without level
         PREFS_MANAGER = new ASIPreferencesManager();
         return PREFS_MANAGER;
     }
@@ -137,7 +132,6 @@ public class ActuallySizeInteractions {
      * @since 1.0.0
      */
     ASIWorldSystemManager WORLD_SYSTEM = null;
-
     /**
      * @return The Pickup System manager
      *
@@ -146,10 +140,27 @@ public class ActuallySizeInteractions {
      */
     @NotNull public ASIWorldSystemManager getWorldSystem() {
         if (WORLD_SYSTEM != null) { return WORLD_SYSTEM; }
-
-        // Just create a new Renderer without level
         WORLD_SYSTEM = new ASIWorldSystemManager();
         return WORLD_SYSTEM;
+    }
+
+    /**
+     * The Manager for the system that allows you
+     * to pickup entities smaller than you.
+     *
+     * @since 1.0.0
+     */
+    ASICommandRoot COMMANDS = null;
+    /**
+     * @return The Pickup System manager
+     *
+     * @since 1.0.0
+     * @author Actually Portals
+     */
+    @NotNull public ASICommandRoot getCommands() {
+        if (COMMANDS != null) { return COMMANDS; }
+        COMMANDS = new ASICommandRoot();
+        return COMMANDS;
     }
     //endregion
 

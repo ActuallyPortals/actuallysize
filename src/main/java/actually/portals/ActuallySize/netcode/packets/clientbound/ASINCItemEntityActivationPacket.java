@@ -5,6 +5,7 @@ import actually.portals.ActuallySize.pickup.ASIPickupSystemManager;
 import actually.portals.ActuallySize.pickup.actions.ASIPSDualityActivationAction;
 import actually.portals.ActuallySize.pickup.holding.ASIPSHoldPoint;
 import actually.portals.ActuallySize.pickup.holding.points.ASIPSRegisterableHoldPoint;
+import gunging.ootilities.GungingOotilitiesMod.GungingOotilitiesMod;
 import gunging.ootilities.GungingOotilitiesMod.exploring.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
@@ -163,7 +164,7 @@ public class ASINCItemEntityActivationPacket {
     public ASINCItemEntityActivationPacket(@NotNull FriendlyByteBuf buff) {
         holderID = buff.readVarInt();
         entityCounterpartID = buff.readVarInt();
-        this.statement = ExplorerManager.decode(buff);
+        this.statement = GungingOotilitiesMod.getInstance().getExplorer().decode(buff);
         holdPoint = ASIPickupSystemManager.HOLD_POINT_REGISTRY.getByOrdinal().get(buff.readVarInt());
     }
 
